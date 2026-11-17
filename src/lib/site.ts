@@ -3,8 +3,8 @@ export const company = {
   shortName: "Tri Shop",
   city: "Santa Maria",
   state: "RS",
-  address: "Rua André Marques, 744",
-  zip: "97010-041",
+  address: "Rua Olavo Bilac, 95",
+  zip: "97015-440",
   phoneDisplay: "(55) 3223-4101",
   phoneHref: "tel:+555532234101",
   whatsappDisplay: "(55) 3223-4101",
@@ -12,9 +12,9 @@ export const company = {
   whatsappNumber: "555532234101",
   email: "neimar@trishopinfo.com.br",
   mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Rua+Andr%C3%A9+Marques%2C+744+-+Santa+Maria%2C+RS",
+    "https://www.google.com/maps/search/?api=1&query=Rua+Olavo+Bilac%2C+95+-+Santa+Maria%2C+RS",
   mapsEmbed:
-    "https://www.google.com/maps?q=Rua+Andr%C3%A9+Marques,+744+-+Santa+Maria,+RS&output=embed",
+    "https://www.google.com/maps?q=Rua+Olavo+Bilac,+95+-+Santa+Maria,+RS&output=embed",
 };
 
 export const brands = [
