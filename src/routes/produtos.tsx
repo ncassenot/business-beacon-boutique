@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   BatteryCharging,
-  Calculator,
   Laptop,
   Package,
   Printer,
@@ -15,6 +14,7 @@ import automacao from "@/assets/automacao.jpg";
 import { PageIntro } from "@/components/site/PageIntro";
 import { CtaBand } from "@/components/site/CtaBand";
 import { whatsappLink } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 
 export const Route = createFileRoute("/produtos")({
   head: () => ({
@@ -45,7 +45,6 @@ const categories = [
   { icon: BatteryCharging, name: "No-breaks e estabilizadores" },
   { icon: Package, name: "Suprimentos em geral" },
   { icon: AppWindow, name: "Softwares" },
-  { icon: Calculator, name: "Calculadoras" },
 ];
 
 function ProdutosPage() {
@@ -69,7 +68,8 @@ function ProdutosPage() {
                   <c.icon className="h-5 w-5" />
                 </span>
                 <span className="flex-1 font-semibold">{c.name}</span>
-                <span className="text-xs font-semibold text-whatsapp opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="flex items-center gap-1.5 text-xs font-semibold text-whatsapp">
+                  <WhatsAppIcon className="h-4 w-4" />
                   Consultar
                 </span>
               </a>
