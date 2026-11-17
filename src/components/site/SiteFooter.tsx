@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo inverted />
+          <Logo onDark />
           <p className="mt-4 max-w-sm text-sm text-primary-foreground/70">
             Informática, automação comercial e assistência técnica para Santa Maria e região.
           </p>
