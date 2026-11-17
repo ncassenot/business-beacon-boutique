@@ -30,6 +30,17 @@
  */
 
 @theme inline {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --shadow-whatsapp: var(--shadow-whatsapp-value);
+  --shadow-card: var(--shadow-card-value);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +84,34 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.5rem;
+  --paper: oklch(0.972 0.009 85);
+  --ink: oklch(0.21 0.025 245);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: oklch(0.992 0.004 85);
+  --card-foreground: var(--ink);
+  --popover: oklch(0.992 0.004 85);
+  --popover-foreground: var(--ink);
+  --primary: oklch(0.24 0.035 245);
+  --primary-foreground: oklch(0.975 0.008 85);
+  --secondary: oklch(0.935 0.014 80);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.935 0.014 80);
+  --muted-foreground: oklch(0.47 0.022 245);
+  --accent: oklch(0.93 0.04 55);
+  --accent-foreground: oklch(0.32 0.09 45);
+  --signal: oklch(0.67 0.19 45);
+  --signal-foreground: oklch(0.99 0.005 85);
+  --whatsapp: oklch(0.62 0.17 150);
+  --whatsapp-foreground: oklch(0.99 0.01 150);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.87 0.015 80);
+  --input: oklch(0.87 0.015 80);
+  --ring: oklch(0.67 0.19 45);
+  --shadow-whatsapp-value: 0 10px 30px -10px color-mix(in oklab, var(--whatsapp) 70%, transparent);
+  --shadow-card-value: 0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent), 0 18px 40px -28px color-mix(in oklab, var(--ink) 45%, transparent);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -109,6 +128,12 @@
 }
 
 .dark {
+  --signal: oklch(0.72 0.18 48);
+  --signal-foreground: oklch(0.18 0.02 245);
+  --whatsapp: oklch(0.68 0.17 150);
+  --whatsapp-foreground: oklch(0.16 0.03 150);
+  --paper: oklch(0.18 0.02 245);
+  --ink: oklch(0.97 0.008 85);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -152,4 +177,62 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--primary-foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary-foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--whatsapp) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 18px transparent;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
 }
