@@ -1,0 +1,1 @@
+var e=`/assets/atendimento-campo-BKvW1PA-.jpg`;export{e as t};

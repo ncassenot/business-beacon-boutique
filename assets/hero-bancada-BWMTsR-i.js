@@ -1,0 +1,1 @@
+var e=`/assets/hero-bancada-rMfQeqI4.jpg`;export{e as t};
