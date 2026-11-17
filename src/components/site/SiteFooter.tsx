@@ -47,7 +47,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-primary-foreground/10">
-        <p className="mx-auto max-w-6xl px-5 py-5 font-mono text-xs text-primary-foreground/50">
+        <p className="mx-auto max-w-6xl px-5 py-5 pr-24 font-mono text-xs text-primary-foreground/50">
           © {new Date().getFullYear()} {company.name} · Santa Maria/RS
         </p>
       </div>
