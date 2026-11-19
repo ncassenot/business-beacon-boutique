@@ -1,9 +1,12 @@
-import logo from "@/assets/trishop-logo.svg.asset.json";
+// O logotipo fica em public/trishop-logo.svg e é servido em /trishop-logo.svg:
+// um URL interno de assets do Lovable só resolve dentro da pré-visualização e
+// quebra na hospedagem estática (Apache) do site.
+const LOGO_SRC = "/trishop-logo.svg";
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   const img = (
     <img
-      src={logo.url}
+      src={LOGO_SRC}
       alt="Tri Shop Informática"
       width={378}
       height={218}
