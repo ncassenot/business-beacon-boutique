@@ -51,22 +51,27 @@ jobs:
             exit 1
           fi
 
-      # 5.1. Gera .htaccess para hospedagens Apache (DirectoryIndex + SPA fallback)
+      # 5.1. Copia o shell para index.html: o Apache abre index.html por padrao,
+      # mesmo se a hospedagem ignorar o .htaccess
+      - name: "Criar index.html a partir do shell"
+        run: cp "${{ steps.locate-shell.outputs.deploy_dir }}/_shell.html" "${{ steps.locate-shell.outputs.deploy_dir }}/index.html"
+
+      # 5.2. Gera .htaccess para hospedagens Apache (DirectoryIndex + SPA fallback)
       - name: "Gerar .htaccess para Apache"
         run: |
           cat > "${{ steps.locate-shell.outputs.deploy_dir }}/.htaccess" <<'HTACCESS'
           # TanStack Start SPA hospedado em Apache
-          DirectoryIndex _shell.html
+          DirectoryIndex index.html _shell.html
 
           RewriteEngine On
 
           # SPA fallback: rotas inexistentes caem no _shell.html
           RewriteCond %{REQUEST_FILENAME} !-f
           RewriteCond %{REQUEST_FILENAME} !-d
-          RewriteRule ^ _shell.html [L]
+          RewriteRule ^ index.html [L]
 
           <IfModule mod_headers.c>
-            <FilesMatch "_shell\.html$">
+            <FilesMatch "(index|_shell)\.html$">
               Header set Cache-Control "no-cache, no-store, must-revalidate"
             </FilesMatch>
             <FilesMatch "\.(?:js|css|woff2|woff|svg|png|jpg|jpeg|webp|gif|ico)$">
