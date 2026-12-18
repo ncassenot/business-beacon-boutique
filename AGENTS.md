@@ -34,3 +34,4 @@ use the editor.
 - Company contact data and the WhatsApp link builder live in `src/lib/site.ts`; every page reads from there so a number change is one edit.
 - Shared site chrome (header, footer, floating WhatsApp button) is mounted in `src/routes/__root.tsx`; each page is its own route file with its own `head()`.
 - Images the site shows must be plain files in `public/` or imported from `src/assets/`, never Lovable asset pointers: the site is also served as a static SPA by an Apache host, where `/__l5e/...` URLs 404.
+- GitHub Pages uses a separate workflow and Vite CLI base; public asset URLs respect BASE_URL so KingHost and Lovable keep their root paths unchanged.

@@ -25,7 +25,7 @@ describe("imagens do site", () => {
   it("servem o logotipo de um arquivo público do projeto", () => {
     expect(existsSync(join(ROOT, "public", "trishop-logo.svg"))).toBe(true);
     expect(readFileSync(join(ROOT, "src", "components", "site", "Logo.tsx"), "utf8")).toContain(
-      '"/trishop-logo.svg"',
+      '`${import.meta.env.BASE_URL}trishop-logo.svg`',
     );
   });
 });

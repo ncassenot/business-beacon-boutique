@@ -1,7 +1,7 @@
 // O logotipo fica em public/trishop-logo.svg e é servido em /trishop-logo.svg:
 // um URL interno de assets do Lovable só resolve dentro da pré-visualização e
 // quebra na hospedagem estática (Apache) do site.
-const LOGO_SRC = "/trishop-logo.svg";
+const LOGO_SRC = `${import.meta.env.BASE_URL}trishop-logo.svg`;
 
 export function Logo({ onDark = false }: { onDark?: boolean }) {
   const img = (
